@@ -1,0 +1,10 @@
+anthropic>=0.40.0
+kubernetes>=31.0.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+prometheus-client>=0.20.0
+rich>=13.7.0
+
+# Dev / test
+pytest>=8.2.0
+ruff>=0.5.0

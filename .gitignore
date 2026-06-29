@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Test / coverage / lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Secrets and local config
+.env
+*.env
+!.env.example
+
+# Kubeconfigs accidentally dropped in the repo
+kubeconfig
+*.kubeconfig
+
+# Editor / OS noise
+.idea/
+.vscode/
+*.swp
+.DS_Store

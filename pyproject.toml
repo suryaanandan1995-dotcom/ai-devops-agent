@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-devops-agent"
+version = "0.1.0"
+description = "An AI agent that detects Kubernetes issues and proposes/auto-remediates them using Claude."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Surya", email = "suryaanandan1995@gmail.com" }]
+keywords = ["kubernetes", "devops", "sre", "anthropic", "claude", "agent", "remediation"]
+dependencies = [
+    "anthropic>=0.40.0",
+    "kubernetes>=31.0.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "prometheus-client>=0.20.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2.0", "ruff>=0.5.0"]
+
+[project.scripts]
+ai-devops-agent = "agent.main:main"
+
+[tool.setuptools]
+packages = ["agent", "tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+# Keep CI green and the signal high: pyflakes (F), pycodestyle (E/W),
+# isort (I), pyupgrade (UP), and bugbear (B). Lenient on line length since
+# black-style 100 cols is enforced separately.
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
